@@ -13,12 +13,12 @@ function App() {
   const addStudent = async () =>{
     try{
       if(editId){
-      await axios.put(`http://localhost:5000/students/${editId}`,{
+      await axios.put(`https://student-management-backend-ygq8.onrender.com/students/${editId}`,{
         name,age,department,
       });
       setEditId(null);
       }else{
-        await axios.post("http://localhost:5000/students", {
+        await axios.post("https://student-management-backend-ygq8.onrender.com/students", {
           name,age,department});
         }
         fetchStudents();
@@ -34,7 +34,7 @@ function App() {
 
   const fetchStudents = async () =>{
     try{
-      const response = await axios.get("http://localhost:5000/students");
+      const response = await axios.get("https://student-management-backend-ygq8.onrender.com/students");
       setStudents(response.data);
     }catch(error){
       console.log(error);
@@ -46,7 +46,7 @@ function App() {
 
   const deleteStudent = async(id)=>{
     try{
-      await axios.delete(`http://localhost:5000/students/${id}`);
+      await axios.delete(`https://student-management-backend-ygq8.onrender.com/students/${id}`);
       fetchStudents();
     }catch(error){
       console.log(error);
