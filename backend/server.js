@@ -2,7 +2,7 @@ require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");
-const studentRoutes = require("./routes/studentroutes");
+const studentRoutes = require("./routes/studentRoutes");
 
 const app = express();
 app.use(cors());
